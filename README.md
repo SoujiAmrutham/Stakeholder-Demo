@@ -1,4 +1,4 @@
-# SupportFlow AI — Executive stakeholder demo
+# SupportFlow AI — Stakeholder demo and productization strategy
 
 **A self-contained, interactive prototype and productization workshop pack for a human-reviewed AI customer-support copilot.**
 
@@ -11,11 +11,12 @@
 3. **Review the recommendation:** [`docs/executive-summary.md`](docs/executive-summary.md).
 4. **Review release planning:** [`docs/productization-plan.md`](docs/productization-plan.md).
 5. **Capture real workshop outcomes:** [`docs/stakeholder-feedback-log.md`](docs/stakeholder-feedback-log.md). It is deliberately an empty capture template; no real stakeholder session has occurred.
+6. **Review the enterprise strategy memo:** [`docs/stakeholder-productization-strategy.md`](docs/stakeholder-productization-strategy.md). It includes the stakeholder map, engagement plan, adoption scorecard, productization strategy, and prioritized 90-day plan. Assumptions and proposed thresholds are explicitly identified; they are not pilot results.
 
 ## Prototype workflow
 
 - Select a sample support conversation from the priority inbox.
-- Inspect the illustrative AI summary, policy source, confidence indicator, and draft reply.
+- Inspect the static sample summary, unverified policy-source label, and draft reply.
 - Edit the draft, provide sample feedback, or use the approve control.
 - Search the sample queue, explore navigation, or open a simulated new conversation.
 - Try narrow/mobile layouts by resizing the browser.
@@ -33,6 +34,7 @@
 | [`docs/executive-summary.md`](docs/executive-summary.md) | One-page launch recommendation |
 | [`docs/productization-plan.md`](docs/productization-plan.md) | Scope, release gates, adoption, operations, risks, and backlog |
 | [`docs/stakeholder-feedback-log.md`](docs/stakeholder-feedback-log.md) | Workshop capture template and decision/action register |
+| [`docs/stakeholder-productization-strategy.md`](docs/stakeholder-productization-strategy.md) | Leadership strategy memo, stakeholder matrix, adoption scorecard, and 90-day plan |
 
 ## References and method
 
