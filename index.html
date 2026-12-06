@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="SupportFlow AI prototype: a human-reviewed customer support copilot demo.">
+  <title>SupportFlow AI — Support workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="SupportFlow home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>supportflow<span class="brand-ai">.ai</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switch" type="button">
+        <span class="workspace-avatar">N</span>
+        <span class="workspace-copy"><strong>Northstar Support</strong><small>Pro workspace</small></span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+      <nav class="main-nav" aria-label="Workspace">
+        <a class="nav-link active" href="#inbox" data-view="inbox"><span class="nav-icon">▤</span>Inbox<span class="nav-count">8</span></a>
+        <a class="nav-link" href="#knowledge" data-view="knowledge"><span class="nav-icon">◇</span>Knowledge base</a>
+        <a class="nav-link" href="#analytics" data-view="analytics"><span class="nav-icon">▥</span>Analytics</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span class="help-icon">?</span><span><strong>Need a hand?</strong><small>Visit the help center</small></span></div>
+        <div class="profile">
+          <div class="profile-avatar">AM</div>
+          <div><strong>Alex Morgan</strong><small>Support lead</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumb-current">Inbox</strong></div>
+        <div class="topbar-actions"><span class="demo-badge"><span></span> DEMO DATA</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="avatar-small" aria-label="Alex Morgan profile">AM</button></div>
+      </header>
+
+      <section id="inbox-view" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">SAMPLE WORKSPACE · DEMO DATA</p><h1>Good morning, Alex <span>✦</span></h1><p class="subheading">Here’s what’s happening with your support queue today.</p></div>
+          <button class="primary-button" id="new-case-button"><span>＋</span> New conversation</button>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-label">Open conversations <span class="metric-symbol purple">▤</span></div><div class="metric-value" id="open-count">128</div><div class="metric-note"><span class="trend-down">↓ 12%</span> vs. last week</div></article>
+          <article class="metric-card"><div class="metric-label">Avg. first response <span class="metric-symbol blue">◷</span></div><div class="metric-value">2<span class="metric-unit">h 14m</span></div><div class="metric-note"><span class="trend-down">↓ 18%</span> vs. last week</div></article>
+          <article class="metric-card"><div class="metric-label">CSAT this week <span class="metric-symbol yellow">☆</span></div><div class="metric-value">94<span class="metric-unit">%</span></div><div class="metric-note"><span class="trend-up">↑ 3 pts</span> vs. last week</div></article>
+          <article class="metric-card"><div class="metric-label">AI assisted <span class="metric-symbol green">✧</span></div><div class="metric-value">67<span class="metric-unit">%</span></div><div class="metric-note"><span class="neutral-pill">+8%</span> of conversations</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel inbox-panel">
+            <div class="panel-header"><div><h2>Priority inbox <span class="count-pill">8</span></h2><p>Conversations that need your attention</p></div><button class="text-button" id="view-all-button">View all <span>→</span></button></div>
+            <div class="inbox-controls"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="case-search" type="search" placeholder="Search conversations..." aria-label="Search conversations"></div><button class="filter-button" id="filter-button">☷ <span>Filter</span></button></div>
+            <div class="case-list" id="case-list">
+              <button class="case-row selected" data-case="1">
+                <span class="customer-avatar avatar-coral">JD</span><span class="case-main"><span class="case-top"><strong>Jamie Davis</strong><span class="case-time">12m</span></span><span class="case-subject">Refund for duplicate charge</span><span class="case-preview">I was charged twice for my subscription this month...</span><span class="case-tags"><span class="tag tag-red">Billing</span><span class="tag tag-orange">High priority</span></span></span>
+              </button>
+              <button class="case-row" data-case="2">
+                <span class="customer-avatar avatar-blue">RL</span><span class="case-main"><span class="case-top"><strong>Riley Lee</strong><span class="case-time">38m</span></span><span class="case-subject">Can't access my account</span><span class="case-preview">The password reset link keeps expiring before I can...</span><span class="case-tags"><span class="tag tag-purple">Account access</span></span></span>
+              </button>
+              <button class="case-row" data-case="3">
+                <span class="customer-avatar avatar-green">SK</span><span class="case-main"><span class="case-top"><strong>Sam Kim</strong><span class="case-time">1h</span></span><span class="case-subject">Where is my order?</span><span class="case-preview">Order #NS-48291 hasn't updated in a week...</span><span class="case-tags"><span class="tag tag-blue">Shipping</span></span></span>
+              </button>
+              <button class="case-row" data-case="4">
+                <span class="customer-avatar avatar-yellow">MP</span><span class="case-main"><span class="case-top"><strong>Morgan Patel</strong><span class="case-time">2h</span></span><span class="case-subject">Plan downgrade question</span><span class="case-preview">If I downgrade today, when does the change take effect?</span><span class="case-tags"><span class="tag tag-purple">Subscription</span></span></span>
+              </button>
+            </div>
+            <div class="inbox-footer"><span>Showing <strong id="showing-count">4</strong> of 8 priority conversations</span><button id="load-more-button">Load more ↓</button></div>
+          </section>
+
+          <section class="panel conversation-panel" aria-live="polite">
+            <div class="conversation-heading">
+              <div><div class="conversation-title"><h2 id="conversation-title">Refund for duplicate charge</h2><span class="status-open">● Open</span></div><p id="conversation-meta">#CS-2847 <span>·</span> via Email <span>·</span> 12 minutes ago</p></div>
+              <button class="more-button" aria-label="More conversation actions">···</button>
+            </div>
+            <div class="customer-strip"><span class="customer-avatar avatar-coral" id="detail-avatar">JD</span><div><strong id="detail-customer">Jamie Davis</strong><small id="detail-email">jamie.davis@email.com</small></div><button class="customer-profile">View profile ↗</button></div>
+            <div class="message-area">
+              <div class="message-date">TODAY</div>
+              <div class="customer-message"><p id="customer-message">Hi, I noticed I was charged twice for my monthly subscription this month. I only have one account. Could you please check and refund the duplicate charge? My order number is #NS-2847. Thanks, Jamie</p><small id="customer-message-author">Jamie Davis · 10:42 AM</small></div>
+              <div class="ai-card">
+                <div class="ai-heading"><span class="ai-spark">✧</span><div><strong>Suggested response concept</strong><small>Static example · no model connected</small></div><span class="sample-label">NOT A MODEL SCORE</span></div>
+                <div class="ai-summary"><strong>Issue summary</strong><p id="ai-summary">Customer reports a duplicate monthly subscription charge and requests a refund. Verify the two transactions before confirming a refund.</p></div>
+                <div class="evidence-row"><span class="evidence-check">i</span><span><strong>Sample source label (unverified):</strong> <span id="source-label">Billing &amp; Refund Policy</span> <a href="#knowledge" data-view="knowledge">Details ↗</a></span></div>
+                <div class="response-box" id="response-box">Hi Jamie,<br><br>Thanks for reaching out — I’m sorry for the concern. I can help look into this. I’ll verify the transactions on your account and, if there’s a duplicate charge, make sure it’s refunded according to our billing policy. You’ll receive an update by email within 1 business day.<br><br>Best,<br>Alex</div>
+                <div class="ai-warning"><span>ⓘ</span> Check the account and relevant details before sending. AI can make mistakes.</div>
+                <div class="ai-actions"><button class="secondary-button" id="regenerate-button">↻ <span>Regenerate</span></button><button class="secondary-button" id="edit-button">✎ <span>Edit</span></button><button class="approve-button" id="approve-button">✓ <span>Approve &amp; send</span></button></div>
+                <div class="feedback-row"><span>Was this suggestion helpful?</span><button class="feedback-button" data-feedback="yes" aria-label="Helpful">👍</button><button class="feedback-button" data-feedback="no" aria-label="Not helpful">👎</button><span class="feedback-confirm" id="feedback-confirm" aria-live="polite"></span></div>
+              </div>
+            </div>
+            <div class="reply-composer"><span class="composer-lock">⌑</span><span>Reply to customer...</span><button class="send-icon" id="reply-button" aria-label="Reply">↑</button></div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>SupportFlow AI prototype · All conversations and metrics are illustrative demo data</span><span>● All systems operational</span></footer>
+      </section>
+
+      <section id="placeholder-view" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">NORTHSTAR SUPPORT</p><h1 id="placeholder-title">Analytics</h1><p class="subheading" id="placeholder-description">Understand support performance and customer outcomes.</p></div></div>
+        <div class="panel placeholder-panel"><div class="placeholder-icon">✧</div><h2 id="placeholder-heading">Analytics overview</h2><p id="placeholder-copy">Demo data only. Production analytics require validated event tracking and a privacy review.</p><button class="secondary-button" id="back-to-inbox">← Back to inbox</button></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="new-case-dialog" class="demo-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow">PROTOTYPE ACTION</p><h2>Start a conversation</h2><p>This prototype uses curated sample conversations. Live customer data and sending are not connected.</p><label for="new-case-email">Customer email</label><input id="new-case-email" type="email" placeholder="name@example.com"><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" value="confirm">Continue</button></div></form>
+  </dialog>
+</body>
+</html>
